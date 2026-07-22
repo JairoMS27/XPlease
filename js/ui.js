@@ -294,9 +294,10 @@
       const empty = $('#desk-empty');
       if (empty) empty.hidden = true;
       const card = $('#tweet-card');
-      if (card) card.hidden = false;
-      const card = $('#tweet-card');
-      card.classList.remove('is-removed', 'is-limited', 'is-approved', 'is-escalated');
+      if (card) {
+        card.hidden = false;
+        card.classList.remove('is-removed', 'is-limited', 'is-approved', 'is-escalated');
+      }
 
       const u = tw._user || Content.getUser(tw.userId);
       const avId = u.profilePicId || 'avatar_001';
