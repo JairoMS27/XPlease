@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>XPlease — @nikitabier · Head of Product</title>
+  <meta name="description" content="Bureaucratic X moderation sim. Logged in as Nikita Bier." />
+  <link rel="stylesheet" href="css/main.css" />
+  <link rel="stylesheet" href="css/desk.css" />
+  <link rel="stylesheet" href="css/tweet.css" />
+  <link rel="stylesheet" href="css/modals.css" />
+</head>
+<body>
+  <div id="app" class="app">
+    <section id="screen-title" class="screen is-active">
+      <div class="title-card">
+        <div class="title-card__logo" aria-hidden="true">𝕏</div>
+        <p class="title-card__corp">X · PRODUCT DESK · TRUST &amp; SAFETY PIPELINE</p>
+        <h1 class="title-card__title">XPlease</h1>
+        <p class="title-card__aka">Session: <strong>@nikitabier</strong> · Head of Product</p>
+        <p class="title-card__tag">
+          You are <strong>Nikita Bier</strong>. The rulebook changes every morning.
+          Elon, advertisers, and governments meter your political capital.
+          Every stamp leaves a trail. Five citations and you lose the boss's trust.
+        </p>
+        <div class="title-card__actions">
+          <button type="button" id="btn-new" class="btn btn--primary">Sign in &amp; start shift</button>
+          <button type="button" id="btn-continue" class="btn btn--ghost" disabled>Continue save</button>
+        </div>
+        <p class="title-card__hint">Desktop-first · English · Satirical fiction</p>
+      </div>
+    </section>
+
+    <section id="screen-briefing" class="screen" hidden>
+      <div class="briefing-card">
+        <div class="session-pill session-pill--inline" id="session-briefing"></div>
+        <header class="briefing-card__head">
+          <span class="briefing-card__badge">MORNING BRIEFING</span>
+          <span id="briefing-day" class="briefing-card__day">DAY 1</span>
+        </header>
+        <h2 id="briefing-title" class="briefing-card__title">—</h2>
+        <p id="briefing-from" class="briefing-card__from">From: —</p>
+        <div id="briefing-body" class="briefing-card__body"></div>
+        <div id="briefing-meta" class="briefing-card__meta"></div>
+        <div id="briefing-changes" class="briefing-card__changes"></div>
+        <button type="button" id="btn-open-queue" class="btn btn--primary">Open today's queue</button>
+      </div>
+    </section>
+
+    <section id="screen-desk" class="screen screen--desk" hidden>
+      <div class="session-bar" id="session-bar" role="status" aria-label="Signed in">
+        <div class="session-bar__user">
+          <div class="session-bar__avatar placeholder" id="nikita-avatar"></div>
+          <div class="session-bar__meta">
+            <div class="session-bar__name-row">
+              <span class="session-bar__name">Nikita Bier</span>
+              <span class="session-bar__check" title="Premium">✓</span>
+            </div>
+            <div class="session-bar__handle">@nikitabier · Head of Product</div>
+          </div>
+        </div>
+        <div class="session-bar__trust" title="Weighted political capital">
+          <span class="session-bar__trust-label">Trust / Pol. capital</span>
+          <strong id="session-trust">48</strong>
+        </div>
+        <div class="session-bar__live">● Live · Shift B</div>
+      </div>
+
+      <header class="hud" role="banner">
+        <div class="hud__brand"><span class="hud__x">𝕏</span> Bier Desk</div>
+        <div id="hud-day" class="hud__item">DAY 01</div>
+        <div class="hud__item hud__queue" title="Queue progress">
+          <span id="hud-queue-label">Queue 0/0</span>
+          <div class="hud__bar"><i id="hud-queue-fill"></i></div>
+        </div>
+        <div class="hud__item hud__quota" id="hud-quota">Processed: 0 / Quota 0</div>
+        <div id="hud-acc" class="hud__item">ACC. —</div>
+        <div class="hud__caps">
+          <span id="hud-cap-total" class="hud__cap-total">CAP 48</span>
+          <span class="hud__cap-mini">E<span id="hud-e">55</span></span>
+          <span class="hud__cap-mini">A<span id="hud-a">50</span></span>
+          <span class="hud__cap-mini">S<span id="hud-s">50</span></span>
+          <span class="hud__cap-mini">G<span id="hud-g">40</span></span>
+        </div>
+        <div id="hud-cit" class="hud__item">CIT 0/5</div>
+        <div class="hud__burnout">
+          <span>BO</span>
+          <div class="hud__bar hud__bar--bo"><i id="hud-bo-fill"></i></div>
+          <span id="hud-bo">12%</span>
+        </div>
+        <button type="button" id="btn-end-shift" class="btn btn--small" disabled>End shift</button>
+      </header>
+
+      <div class="desk">
+        <aside class="sidebar" aria-label="Tools">
+          <p class="sidebar__label">Tools</p>
+          <div class="side-row">
+            <button type="button" class="side-btn" id="tool-rules"><span class="side-btn__ico" data-icon="book"></span> Rulebook</button>
+            <button type="button" class="info-btn" data-info="rules" data-icon="info" aria-label="About rulebook"></button>
+          </div>
+          <div class="side-row">
+            <button type="button" class="side-btn" id="tool-inspect"><span class="side-btn__ico" data-icon="search"></span> Inspect</button>
+            <button type="button" class="info-btn" data-info="inspect" data-icon="info" aria-label="About inspect"></button>
+          </div>
+          <div class="side-row">
+            <button type="button" class="side-btn" id="tool-history"><span class="side-btn__ico" data-icon="history"></span> History</button>
+            <button type="button" class="info-btn" data-info="history" data-icon="info" aria-label="About history"></button>
+          </div>
+          <div class="side-row">
+            <button type="button" class="side-btn" id="tool-premium"><span class="side-btn__ico" data-icon="badgeCheck"></span> Premium</button>
+            <button type="button" class="info-btn" data-info="premium" data-icon="info" aria-label="About premium"></button>
+          </div>
+          <div class="side-row">
+            <button type="button" class="side-btn" id="tool-keywords"><span class="side-btn__ico" data-icon="sparkles"></span> Keywords</button>
+            <button type="button" class="info-btn" data-info="keywords" data-icon="info" aria-label="About keywords"></button>
+          </div>
+          <div class="side-row">
+            <button type="button" class="side-btn" id="tool-bot"><span class="side-btn__ico" data-icon="bot"></span> Bot score</button>
+            <button type="button" class="info-btn" data-info="bot" data-icon="info" aria-label="About bot score"></button>
+          </div>
+          <div class="sidebar__timer">
+            <div id="timer-sec" class="sidebar__timer-val">0s</div>
+            <small>Soft timer · bonus &lt;20s</small>
+          </div>
+          <div id="tutorial-hint" class="sidebar__hint" hidden></div>
+          <div id="grok-chip" class="sidebar__grok" hidden>
+            <strong>Grok suggests</strong>
+            <p id="grok-text">—</p>
+            <button type="button" id="btn-grok" class="btn btn--small">Follow suggestion</button>
+          </div>
+          <div class="side-row">
+            <button type="button" id="btn-rest" class="side-btn side-btn--rest"><span class="side-btn__ico" data-icon="footPrints"></span> Walk break</button>
+            <button type="button" class="info-btn" data-info="rest" data-icon="info" aria-label="About walk"></button>
+          </div>
+          <div class="activity-log" aria-label="Activity log">
+            <p class="sidebar__label">Activity log</p>
+            <ul id="activity-log" class="activity-log__list"></ul>
+          </div>
+        </aside>
+
+        <main class="tweet-stage" id="tweet-stage">
+          <article class="tweet-card" id="tweet-card">
+            <div class="tweet-card__status-badges" id="tw-status-badges"></div>
+            <header class="tweet-card__header">
+              <div class="tweet-card__avatar placeholder" id="tw-avatar"></div>
+              <div class="tweet-card__meta">
+                <div class="tweet-card__names">
+                  <span class="tweet-card__name" id="tw-name">—</span>
+                  <span class="tweet-card__badge" id="tw-badge" hidden title="Premium">✓</span>
+                  <span class="tweet-card__partner" id="tw-partner" hidden>PARTNER</span>
+                </div>
+                <div class="tweet-card__handle-row">
+                  <span id="tw-handle">@—</span>
+                  <span class="dot">·</span>
+                  <span id="tw-time">—</span>
+                </div>
+              </div>
+            </header>
+            <div class="tweet-card__text" id="tw-text"></div>
+            <div class="tweet-card__media-wrap" id="tw-media-wrap" hidden>
+              <div class="tweet-card__media placeholder" id="tw-media"></div>
+              <button type="button" class="tweet-card__zoom" id="btn-media-zoom" title="Inspect" data-icon="search"></button>
+            </div>
+            <div class="tweet-card__metrics" id="tw-metrics"></div>
+            <div class="tweet-card__notes" id="tw-notes" hidden></div>
+            <div class="tweet-card__replies" id="tw-replies"></div>
+            <div class="tweet-card__decision" id="tw-decision" hidden></div>
+          </article>
+          <div id="desk-empty" class="desk-empty" hidden>
+            <p id="empty-title">Keep moderating</p>
+            <p id="empty-body">End shift unlocks when the quota is met.</p>
+          </div>
+        </main>
+
+        <aside class="actions" aria-label="Decisions">
+          <p class="actions__label">Decision</p>
+          <div class="action-row">
+            <button type="button" class="stamp stamp--approve" id="btn-approve"><span data-icon="check" class="stamp__ico"></span> APPROVE <kbd>A</kbd></button>
+            <button type="button" class="info-btn" data-info="approve" data-icon="info" aria-label="About approve"></button>
+          </div>
+          <div class="action-row">
+            <button type="button" class="stamp stamp--remove" id="btn-remove"><span data-icon="x" class="stamp__ico"></span> REMOVE <kbd>X</kbd></button>
+            <button type="button" class="info-btn" data-info="remove" data-icon="info" aria-label="About remove"></button>
+          </div>
+          <div class="action-row">
+            <button type="button" class="stamp stamp--escalate" id="btn-escalate"><span data-icon="alert" class="stamp__ico"></span> ESCALATE <kbd>E</kbd></button>
+            <button type="button" class="info-btn" data-info="escalate" data-icon="info" aria-label="About escalate"></button>
+          </div>
+          <div class="action-row">
+            <button type="button" class="stamp stamp--limit" id="btn-limit"><span data-icon="eyeOff" class="stamp__ico"></span> LIMIT REACH <kbd>L</kbd></button>
+            <button type="button" class="info-btn" data-info="limit" data-icon="info" aria-label="About limit"></button>
+          </div>
+          <div class="action-row">
+            <button type="button" class="stamp stamp--note" id="btn-note"><span data-icon="stickyNote" class="stamp__ico"></span> COMMUNITY NOTE <kbd>N</kbd></button>
+            <button type="button" class="info-btn" data-info="note" data-icon="info" aria-label="About note"></button>
+          </div>
+          <div class="action-row">
+            <button type="button" class="stamp stamp--warn" id="btn-warn"><span data-icon="shield" class="stamp__ico"></span> WARN / STRIKE <kbd>W</kbd></button>
+            <button type="button" class="info-btn" data-info="warn" data-icon="info" aria-label="About warn"></button>
+          </div>
+          <div id="action-fb" class="actions__fb" hidden></div>
+          <p class="actions__foot">Every stamp leaves a trail on the tweet and in the activity log. Use ⓘ if unsure.</p>
+        </aside>
+      </div>
+
+      <footer class="status">
+        <span id="st-id">—</span>
+        <span id="st-msg">Ready</span>
+      </footer>
+    </section>
+
+    <section id="screen-report" class="screen" hidden>
+      <div class="report-card">
+        <div class="session-pill session-pill--inline" id="session-report"></div>
+        <h2>End-of-day report</h2>
+        <p id="report-day" class="report-card__sub">Day 1</p>
+        <div id="report-grid" class="report-grid"></div>
+        <div id="report-escalations" class="report-escalations" hidden></div>
+        <blockquote id="report-note" class="report-note"></blockquote>
+        <div id="report-mail" class="report-mail" hidden></div>
+        <button type="button" id="btn-next-day" class="btn btn--primary">Continue</button>
+      </div>
+    </section>
+
+    <section id="screen-ending" class="screen" hidden>
+      <div class="ending-card">
+        <p class="ending-card__label">SESSION END · @nikitabier</p>
+        <h2 id="ending-title">—</h2>
+        <div id="ending-body" class="ending-card__body"></div>
+        <div id="ending-stats" class="ending-card__stats"></div>
+        <button type="button" id="btn-restart" class="btn btn--primary">New shift</button>
+        <button type="button" id="btn-to-title" class="btn btn--ghost">Sign out</button>
+      </div>
+    </section>
+
+    <div id="toast-stack" class="toast-stack" aria-live="polite"></div>
+
+    <div id="modal-root" class="modal-root" hidden>
+      <div class="modal-backdrop" data-close></div>
+      <div class="modal" role="dialog" aria-modal="true">
+        <header class="modal__head">
+          <h3 id="modal-title">—</h3>
+          <button type="button" class="modal__x" data-close aria-label="Close">×</button>
+        </header>
+        <div class="modal__body" id="modal-body"></div>
+        <footer class="modal__foot" id="modal-foot"></footer>
+      </div>
+    </div>
+
+    <div id="stamp-fx" class="stamp-fx" hidden>
+      <div id="stamp-mark" class="stamp-fx__mark">APPROVED</div>
+    </div>
+
+  </div>
+
+  <script src="data/tweets.data.js"></script>
+  <script src="data/users.data.js"></script>
+  <script src="data/rules-by-day.data.js"></script>
+  <script src="data/events.data.js"></script>
+  <script src="data/image-prompts.data.js"></script>
+  <script src="js/utils.js"></script>
+  <script src="js/icons.js"></script>
+  <script src="js/player.js"></script>
+  <script src="js/rules.js"></script>
+  <script src="js/content.js"></script>
+  <script src="js/game.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
